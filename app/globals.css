@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-bg: #06070c;
+  --color-surface: rgb(16 17 27 / 0.92);
+  --color-line: #2a2b3a;
+  --color-ink: #f3efe8;
+  --color-muted: #a6a3ae;
+  --color-accent: #ffad5c;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+
+::selection { background: var(--color-accent); color: var(--color-bg); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+section { scroll-margin-top: 4rem; }
+
+@utility shell { margin-inline: auto; width: 100%; max-width: 68rem; padding-inline: 1.5rem; }
+@utility h2 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
+@utility btn { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.75rem 1.4rem; font-size: 0.9rem; font-weight: 500; transition: transform .2s, border-color .2s, background-color .2s; }
+@utility field { width: 100%; border-bottom: 1px solid var(--color-line); background: transparent; padding-block: 0.85rem; outline: none; transition: border-color .2s; }
