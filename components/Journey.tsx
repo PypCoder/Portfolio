@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import { useMotionValueEvent, useScroll } from "motion/react";
+import { useMotionValue, useScroll } from "motion/react";
 import BlackHole from "./BlackHole";
 import Fall from "./Fall";
 import Hud from "./Hud";
@@ -10,10 +10,9 @@ import Nav from "./Nav";
 
 export default function Journey({ children }: { children: React.ReactNode }) {
   const [crossed, setCrossed] = useState(false);
-  const track = useRef<HTMLElement>(null);
+  const fall = useMotionValue(0);
   const { scrollYProgress: depth } = useScroll();
   const lenis = useLenis();
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   // Removing the outside world is what makes the horizon one-way
   const cross = useCallback(() => {
@@ -24,10 +23,6 @@ export default function Journey({ children }: { children: React.ReactNode }) {
       window.scrollTo(0, 0);
     });
   }, [lenis]);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (!crossed && p > 0.995) cross();
-  });
 
   useEffect(() => {
     history.scrollRestoration = "manual";
@@ -59,8 +54,8 @@ export default function Journey({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <BlackHole fall={scrollYProgress} depth={depth} inside={crossed} />
-      {crossed ? <Nav /> : <Fall ref={track} progress={scrollYProgress} onSkip={cross} />}
+      <BlackHole fall={fall} depth={depth} inside={crossed} />
+      {crossed ? <Nav /> : <Fall fall={fall} onCross={cross} />}
       <main>{children}</main>
       {crossed && <Hud depth={depth} />}
     </>

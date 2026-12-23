@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { useMotionValueEvent, type MotionValue } from "motion/react";
 import { levels } from "@/lib/content";
 
-const ids = ["home", "about", "work", "experience", "contact"];
+const ids = ["home", "about", "work", "experience", "skills", "dock", "contact"];
+
+const levelOf = [1, 2, 3, 4, 4, 4, 5];
 
 // Ride instrument: current level and distance left to the centre
 export default function Hud({ depth }: { depth: MotionValue<number> }) {
@@ -15,7 +17,7 @@ export default function Hud({ depth }: { depth: MotionValue<number> }) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setLevel(Number((e.target as HTMLElement).dataset.level ?? ids.indexOf(e.target.id) + 1) - 1)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setLevel(Number((e.target as HTMLElement).dataset.level ?? levelOf[ids.indexOf(e.target.id)]) - 1)),
       { rootMargin: "-50% 0px -50% 0px" },
     );
     document.querySelectorAll(`[data-level], ${ids.map((id) => `#${id}`).join(",")}`).forEach((el) => observer.observe(el));

@@ -11,11 +11,11 @@ export default function Nav() {
   useEffect(() => {
     // A section is active once it crosses the middle of the screen
     const observer = new IntersectionObserver(
-      // experience has no link of its own; it sits under Work
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id === "experience" ? "work" : e.target.id)),
+      // experience sits under Work, and the dock is the way to Play
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive({ experience: "work", dock: "playground" }[e.target.id] ?? e.target.id)),
       { rootMargin: "-50% 0px -50% 0px" },
     );
-    [...nav, { id: "experience" }].forEach(({ id }) => {
+    [...nav, { id: "experience" }, { id: "dock" }].forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });

@@ -133,6 +133,12 @@ void main() {
 }
 `;
 
+// tells the loading screen the sky has been drawn
+function announce() {
+  document.documentElement.dataset.sky = "ready";
+  window.dispatchEvent(new Event("sky"));
+}
+
 type Props = { fall: MotionValue<number>; depth: MotionValue<number>; inside: boolean };
 
 export default function BlackHole({ fall, depth, inside }: Props) {
@@ -151,7 +157,8 @@ export default function BlackHole({ fall, depth, inside }: Props) {
     try {
       renderer = new Renderer({ dpr: scale, powerPreference: "high-performance" });
     } catch {
-      return; // no WebGL: the plain page background shows
+      announce(); // no WebGL: the plain page background shows
+      return;
     }
     const gl = renderer.gl;
     const program = new Program(gl, {
@@ -226,6 +233,7 @@ export default function BlackHole({ fall, depth, inside }: Props) {
       u.uLook.value = [look.yaw, look.pitch];
       u.uInside.value = insideRef.current ? 1 : 0;
       renderer.render({ scene: mesh });
+      if (!document.documentElement.dataset.sky) announce();
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);

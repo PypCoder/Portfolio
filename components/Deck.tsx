@@ -19,7 +19,7 @@ export default function Deck() {
     <MotionConfig reducedMotion="user">
       <Starfield />
       <header className="shell flex h-16 items-center justify-between text-sm">
-        <Link href="/" onClick={() => sessionStorage.setItem("jump", "work")} className="text-muted hover:text-accent">
+        <Link href="/" onClick={() => sessionStorage.setItem("jump", "dock")} className="text-muted hover:text-accent">
           Return to the mission
         </Link>
         <p className="text-muted">

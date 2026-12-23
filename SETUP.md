@@ -23,8 +23,8 @@ Extract the zip into the `portfolio` folder and overwrite when asked.
 
 ```
 app/         layout.tsx, page.tsx, playground/page.tsx, not-found.tsx, globals.css, favicon.ico
-components/  Journey, BlackHole, Fall, Level, Hud, Patches, Deck, Starfield, DigitPad, SnakeGame, Nav, Hero, About, Work, Experience, Contact, Reveal
-             BlurText, CountUp, SpotlightCard (from React Bits, unedited)
+components/  Journey, BlackHole, Fall, Level, Hud, Patches, Voyage, Skills, Wake, Dish, Deck, Starfield, DigitPad, SnakeGame, Nav, Hero, About, Work, Experience, Contact, Reveal
+             BlurText, CountUp (from React Bits, unedited)
 lib/         content.ts (all text and links), digits.ts, snake.ts
 scripts/     train_digits.py (retrains the digit model)
 public/      resume.pdf, models/, certificates/

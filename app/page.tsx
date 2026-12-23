@@ -4,16 +4,20 @@ import { ReactLenis } from "lenis/react";
 import { MotionConfig } from "motion/react";
 import "lenis/dist/lenis.css";
 import Journey from "@/components/Journey";
+import Loader from "@/components/Loader";
 import Level from "@/components/Level";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
+import Dock from "@/components/Dock";
 
 export default function Page() {
   return (
     <MotionConfig reducedMotion="user">
+      <Loader />
       <ReactLenis root options={{ lerp: 0.1 }}>
         <Journey>
           <Hero />
@@ -23,6 +27,8 @@ export default function Page() {
           <Work />
           <Level n={4} />
           <Experience />
+          <Skills />
+          <Dock />
           <Level n={5} />
           <Contact />
         </Journey>

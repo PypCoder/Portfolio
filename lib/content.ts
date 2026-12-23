@@ -19,6 +19,7 @@ export const nav = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
   { id: "playground", label: "Play" },
   { id: "contact", label: "Contact" },
 ];
@@ -40,7 +41,7 @@ export const projects = [
     metric: { value: 97.93, suffix: "%", label: "test accuracy on MNIST" },
     tags: ["Python", "NumPy"],
     href: "https://github.com/PypCoder/Neural-Network-from-Scratch",
-    visual: "layers",
+    shot: { src: "/projects/network.webp", alt: "A network trained with my library, reading a drawn 7 in this site's playground" },
   },
   {
     name: "SERAPH and MutantScope",
@@ -49,8 +50,8 @@ export const projects = [
     metric: { value: 75.31, suffix: "%", label: "Q3 test accuracy on CB513" },
     tags: ["PyTorch", "ESM2", "FastAPI", "Next.js"],
     href: "https://github.com/PypCoder/MutantScope",
+    shot: { src: "/projects/mutantscope.webp", alt: "MutantScope running locally, ready for a mutation" },
     demo: "https://huggingface.co/spaces/PypCoder/seraph-api",
-    visual: "residues",
   },
   {
     name: "AI Business Analyzer",
@@ -59,22 +60,46 @@ export const projects = [
     metric: { value: 5, suffix: "", label: "agents in the pipeline" },
     tags: ["Gemini API", "Streamlit", "SQLite"],
     href: "https://github.com/PypCoder/AI-Business-Analyzer",
+    shot: { src: "/projects/analyzer.webp", alt: "AI Business Analyzer with a research goal entered" },
     demo: "https://ai-business-analyzer.streamlit.app/",
-    visual: "agents",
   },
 ] as const;
 
+// oldest first; "stop" picks the artwork beside each entry
 export const timeline = [
-  { when: "Sep 2026 to now", title: "Machine Learning and Generative AI Intern", where: "Big Brains, remote" },
-  { when: "Aug to Sep 2026", title: "Software Quality Engineering Intern", where: "Big Brains, remote" },
-  { when: "Now", title: "BS Information Technology", where: "University of Management and Technology, Lahore" },
+  { stop: "Jupiter", when: "Ongoing", title: "BS Information Technology", where: "University of Management and Technology, Lahore" },
+  { stop: "Saturn", when: "Aug to Sep 2026", title: "Software Quality Engineering Intern", where: "Big Brains, remote" },
+  { stop: "Interstellar space", when: "Sep to Oct 2026", title: "Machine Learning and Generative AI Intern", where: "Big Brains, remote" },
 ];
 
+// each skill is a star in RBH-1's wake; check that every note is true for you
 export const skills = [
-  { group: "Modelling", items: ["Python", "PyTorch", "TensorFlow / Keras", "Scikit-learn", "CNN and BiLSTM"] },
-  { group: "LLMs and retrieval", items: ["Hugging Face", "LangChain", "FAISS", "Ollama", "Agent pipelines"] },
-  { group: "Shipping", items: ["FastAPI", "Next.js", "Streamlit", "Docker", "Git"] },
-  { group: "Security", items: ["Web app testing", "Kali Linux", "Network fundamentals"] },
+  { group: "Modelling", items: [
+    { name: "Python", note: "The language behind all three of my projects." },
+    { name: "PyTorch", note: "SERAPH, my CNN and BiLSTM protein model, is built in it." },
+    { name: "TensorFlow / Keras", note: "Deep learning framework for building and training networks." },
+    { name: "Scikit-learn", note: "Classical machine learning, baselines and evaluation." },
+    { name: "CNN and BiLSTM", note: "Local motifs plus long-range context, as used in SERAPH." },
+  ] },
+  { group: "LLMs and retrieval", items: [
+    { name: "Hugging Face", note: "ESM2 embeddings, and where SERAPH is hosted." },
+    { name: "LangChain", note: "Chaining model calls, tools and retrieval." },
+    { name: "FAISS", note: "Fast vector search for retrieval." },
+    { name: "Ollama", note: "Running language models locally." },
+    { name: "Agent pipelines", note: "Five cooperating agents power AI Business Analyzer." },
+  ] },
+  { group: "Shipping", items: [
+    { name: "FastAPI", note: "The backend of MutantScope." },
+    { name: "Next.js", note: "MutantScope's interface, and this site." },
+    { name: "Streamlit", note: "The interface of AI Business Analyzer." },
+    { name: "Docker", note: "Packaging apps so they run the same anywhere." },
+    { name: "Git", note: "Version control for everything I build." },
+  ] },
+  { group: "Security", items: [
+    { name: "Web app testing", note: "Injection, XSS, CSRF and upload flaws, tested in a lab." },
+    { name: "Kali Linux", note: "Penetration testing labs." },
+    { name: "Network fundamentals", note: "VLANs, routing, access lists, DHCP and DNS." },
+  ] },
 ];
 
 export const welcome = {
@@ -94,8 +119,8 @@ export const levels = [
 const google = "https://www.skills.google/public_profiles/d3e78bc1-7efa-49dd-bb7d-39f8ab54b709";
 
 export const certificates = [
-  { title: "Foundations of Prompt Engineering", by: "AWS Training and Certification", href: "/certificates/aws-prompt-engineering.pdf", patch: "PROMPT", date: "SEP 2026" },
-  { title: "Introduction to Large Language Models", by: "Google Cloud", href: google, patch: "LANGUAGE", date: "GOOGLE" },
-  { title: "Attention Mechanism", by: "Google Cloud", href: google, patch: "ATTENTION", date: "GOOGLE" },
-  { title: "Transformer Models and BERT Model", by: "Google Cloud", href: google, patch: "TRANSFORMER", date: "GOOGLE" },
+  { title: "Foundations of Prompt Engineering", by: "AWS Training and Certification", href: "/certificates/aws-prompt-engineering.pdf", patch: "PROMPT", image: "/certificates/aws.webp", date: "SEP 2026" },
+  { title: "Introduction to Large Language Models", by: "Google Cloud", href: google, patch: "LANGUAGE", image: "/certificates/intro-llm.webp", date: "GOOGLE" },
+  { title: "Attention Mechanism", by: "Google Cloud", href: google, patch: "ATTENTION", image: "/certificates/attention.webp", date: "GOOGLE" },
+  { title: "Transformer Models and BERT Model", by: "Google Cloud", href: google, patch: "TRANSFORMER", image: "/certificates/transformers-bert.webp", date: "GOOGLE" },
 ];
