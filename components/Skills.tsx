@@ -4,7 +4,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="flex min-h-svh flex-col justify-center py-32"
+      className="py-16"
     >
       <div className="shell">
         <h2 className="h2">Skills</h2>

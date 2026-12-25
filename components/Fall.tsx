@@ -5,8 +5,8 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { profile, welcome } from "@/lib/content";
 
 const enter = (delay: number) => ({
-  initial: { opacity: 0, y: 16, filter: "blur(8px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
   transition: { duration: 1.4, delay },
 });
 

@@ -30,8 +30,8 @@ export default function Deck() {
 
       <motion.main
         className="shell pb-24 pt-10"
-        initial={{ opacity: 0, scale: 1.15, filter: "blur(10px)" }}
-        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+        initial={{ opacity: 0, scale: 1.05 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       >
         <h1 className="h2">Welcome aboard, astronaut.</h1>

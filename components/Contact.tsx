@@ -31,7 +31,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="shell flex min-h-svh flex-col justify-center pt-24">
+    <section id="contact" className="shell flex flex-col pt-8">
       <div className="grid gap-16 md:grid-cols-2">
         <Reveal>
           <h2 className="h2">Nothing escapes a black hole. Your message can.</h2>
@@ -59,7 +59,7 @@ export default function Contact() {
           </form>
         </Reveal>
       </div>
-      <footer className="mb-12 mt-24 pb-6 flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted">
+      <footer className="mb-12 mt-16 pb-6 flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted">
         <p>{profile.name}. End of transmission.</p>
         <ul className="flex gap-6">
           {profile.links.map((l) => (

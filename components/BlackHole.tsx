@@ -82,11 +82,11 @@ vec3 outside(vec2 uv) {
   float alpha = 0.0;
   bool captured = false;
 
-  for (int i = 0; i < 220; i++) {
+  for (int i = 0; i < STEPS; i++) {
     float r = length(pos);
     if (r < 1.0) { captured = true; break; }
     if (r > 32.0 && dot(pos, dir) > 0.0) break;
-    float dt = clamp(0.06 * r, 0.025, 1.0);
+    float dt = clamp(STEP * r, 0.025, 1.4);
     dir += -1.5 * h2 * pos / pow(r, 5.0) * dt;
     vec3 nextPos = pos + dir * dt;
     if (pos.y * nextPos.y < 0.0) {
@@ -152,7 +152,9 @@ export default function BlackHole({ fall, depth, inside }: Props) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    let scale = Math.min(window.devicePixelRatio, 1.5) * 0.7;
+    // phones get fewer pixels and coarser light rays: the glow is soft, so it hardly shows
+    const phone = window.matchMedia("(pointer: coarse)").matches;
+    let scale = Math.min(window.devicePixelRatio, 1.5) * (phone ? 0.45 : 0.6);
     let renderer: Renderer;
     try {
       renderer = new Renderer({ dpr: scale, powerPreference: "high-performance" });
@@ -163,7 +165,7 @@ export default function BlackHole({ fall, depth, inside }: Props) {
     const gl = renderer.gl;
     const program = new Program(gl, {
       vertex,
-      fragment,
+      fragment: (phone ? "#define STEPS 130\n#define STEP 0.09\n" : "#define STEPS 220\n#define STEP 0.06\n") + fragment,
       uniforms: {
         uRes: { value: [1, 1] }, uLook: { value: [0, 0.14] }, uTime: { value: 0 },
         uFall: { value: 0 }, uInside: { value: 0 }, uDepth: { value: 0 }, uRush: { value: 0 },
@@ -172,12 +174,19 @@ export default function BlackHole({ fall, depth, inside }: Props) {
     const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
     el.appendChild(gl.canvas);
 
+    let width = 0;
+    let height = 0;
     const resize = () => {
+      // phone address bars resize the window while scrolling; do not rebuild the canvas for that
+      if (renderer.dpr === scale && el.clientWidth === width && Math.abs(el.clientHeight - height) < 120) return;
+      width = el.clientWidth;
+      height = el.clientHeight;
       renderer.dpr = scale;
       renderer.setSize(el.clientWidth, el.clientHeight);
       gl.canvas.style.width = gl.canvas.style.height = "100%";
       program.uniforms.uRes.value = [gl.drawingBufferWidth, gl.drawingBufferHeight];
     };
+    renderer.dpr = 0;
     resize();
 
     // drag to orbit; a resting mouse adds a little parallax
@@ -209,7 +218,9 @@ export default function BlackHole({ fall, depth, inside }: Props) {
     let lastY = window.scrollY;
     let rush = 0;
     let slow = 0;
+    let drawn = 0;
     const draw = (t: number) => {
+      frame = requestAnimationFrame(draw);
       const dt = t - last;
       last = t;
       // drop resolution if the device cannot keep up
@@ -219,6 +230,9 @@ export default function BlackHole({ fall, depth, inside }: Props) {
         slow = 0;
         resize();
       }
+      // inside, the ride is only a backdrop: 30 frames a second is plenty and frees the device for scrolling
+      if (insideRef.current && t - drawn < (document.documentElement.dataset.wake ? 80 : 30)) return;
+      drawn = t;
       const speed = Math.min(1, Math.abs(window.scrollY - lastY) / 60);
       lastY = window.scrollY;
       rush += ((still ? 0 : speed) - rush) * 0.08;
@@ -234,7 +248,6 @@ export default function BlackHole({ fall, depth, inside }: Props) {
       u.uInside.value = insideRef.current ? 1 : 0;
       renderer.render({ scene: mesh });
       if (!document.documentElement.dataset.sky) announce();
-      frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
 

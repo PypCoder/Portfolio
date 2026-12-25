@@ -42,7 +42,7 @@ export default function Patches() {
   const [open, setOpen] = useState<(typeof certificates)[number]>(certificates[0]);
 
   return (
-    <div className="mt-28">
+    <div className="mt-14">
       <h3 className="font-display text-2xl">Certifications</h3>
       <p className="mt-2 text-sm text-muted">Hover to see each certificate, select to enlarge.</p>
       <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">

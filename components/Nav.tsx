@@ -23,7 +23,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-bg/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 bg-bg/95">
       <nav className="shell flex h-16 items-center justify-between">
         <a href="#home" className="font-display text-sm font-medium" aria-label={profile.name}>
           Asad<span className="text-accent">.</span>

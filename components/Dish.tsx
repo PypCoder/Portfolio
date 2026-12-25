@@ -1,14 +1,17 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
 
 // A deep space antenna. It idles with a faint signal, and fires when a message goes out.
 export default function Dish({ sending, sent }: { sending: boolean; sent: boolean }) {
   const live = sending || sent;
+  const ref = useRef<SVGSVGElement>(null);
+  const seen = useInView(ref); // the signal only animates while it is on screen
   return (
-    <svg viewBox="0 0 320 200" className="mt-8 w-full max-w-sm" fill="none" aria-hidden="true">
+    <svg ref={ref} viewBox="0 0 320 200" className="mt-8 w-full max-w-sm" fill="none" aria-hidden="true">
       {/* signal rings leaving the feed, up and to the right */}
-      {[0, 1, 2, 3].map((i) => (
+      {seen && [0, 1, 2, 3].map((i) => (
         <motion.path
           key={`${i}${live}`}
           d="M146 44A26 26 0 0 1 172 70"

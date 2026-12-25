@@ -16,14 +16,14 @@ export default function About() {
   const words = statement.split(" ");
 
   return (
-    <section id="about" className="shell py-20">
+    <section id="about" className="shell py-8">
       <p className="mb-8 text-sm text-accent">Launch</p>
       <p ref={ref} className="max-w-4xl font-display text-[clamp(1.6rem,3.8vw,2.75rem)] leading-[1.3] tracking-[-0.02em]">
         {words.map((w, i) => (
           <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{w}</Word>
         ))}
       </p>
-      <div className="mt-24 grid gap-10 sm:grid-cols-3">
+      <div className="mt-12 grid gap-10 sm:grid-cols-3">
         {principles.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.12} className="border-t border-line pt-6">
             <h3 className="font-display text-xl">{p.title}</h3>

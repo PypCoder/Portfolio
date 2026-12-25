@@ -21,7 +21,7 @@ function Travelled() {
   useEffect(() => {
     const id = setInterval(() => {
       if (out.current) out.current.textContent = Math.round((performance.now() / 1000) * 954).toLocaleString("en-US");
-    }, 100);
+    }, 250);
     return () => clearInterval(id);
   }, []);
   return (
@@ -78,7 +78,7 @@ export default function Wake() {
                 type="button"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={seen ? { opacity: 1, scale: 1 } : undefined}
-                transition={{ delay: (all.length - i) * 0.07, type: "spring", stiffness: 260, damping: 18 }}
+                transition={{ delay: (all.length - i) * 0.03, type: "spring", stiffness: 260, damping: 18 }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setPicked(s.name)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && setPicked("")}
                 onFocus={() => setPicked(s.name)}
@@ -96,8 +96,9 @@ export default function Wake() {
                   {/* light shed downstream */}
                   <span aria-hidden="true" className="absolute right-1/2 top-1/2 hidden h-px w-10 bg-gradient-to-l from-[#cfe0ff] to-transparent opacity-50 lg:block" />
                   <span aria-hidden="true" className="absolute right-1/2 top-1/2 -mt-px hidden size-0.5 rounded-full bg-white shadow-[0_0_6px_2px_#7aaaff] motion-safe:animate-[stream_1.8s_linear_infinite] lg:block" style={{ animationDelay: `${-i * 0.37}s` }} />
-                  <svg viewBox="-12 -12 24 24" className={`relative size-6 drop-shadow-[0_0_6px_#7aaaff] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-150 ${on ? "rotate-45 scale-150" : ""}`} aria-hidden="true">
+                  <svg viewBox="-12 -12 24 24" className={`relative size-6 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-150 ${on ? "rotate-45 scale-150" : ""}`} aria-hidden="true">
                     <path d="M0 -11L1.6 -1.6L11 0L1.6 1.6L0 11L-1.6 1.6L-11 0L-1.6 -1.6Z" fill={on ? "var(--color-accent)" : "#eaf2ff"} />
+                    <circle r="7" fill="#7aaaff" opacity="0.3" />
                     <circle r="3" fill="#fff" />
                   </svg>
                 </span>

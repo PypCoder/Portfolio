@@ -13,7 +13,7 @@ export default function Work() {
   );
 
   return (
-    <section id="work" className="shell py-24">
+    <section id="work" className="shell py-8">
       <Reveal>
         <h2 className="h2">Projects</h2>
         <p className="mt-3 max-w-2xl text-muted">
@@ -22,7 +22,7 @@ export default function Work() {
         </p>
       </Reveal>
 
-      <div className="mt-16 space-y-24">
+      <div className="mt-10 space-y-16">
         {projects.map((p, i) => (
           <Reveal key={p.name}>
             <article className="grid items-center gap-10 md:grid-cols-2">

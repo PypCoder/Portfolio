@@ -10,7 +10,7 @@ export default function Dock() {
   const [lit, setLit] = useState(false);
 
   return (
-    <section id="dock" className="relative flex min-h-svh flex-col items-center overflow-hidden pt-28 text-center">
+    <section id="dock" className="relative flex flex-col items-center overflow-hidden pt-12 text-center">
       <Reveal className="relative z-10 px-6">
         <p className="text-sm text-accent">Everything here is falling</p>
         <h2 className="h2 mt-3">Except one ship.</h2>
@@ -29,7 +29,7 @@ export default function Dock() {
       </Reveal>
 
       {/* no box: the scene runs edge to edge and fades into the fall */}
-      <div aria-hidden="true" className="relative mt-auto h-[26rem] w-full">
+      <div aria-hidden="true" className="relative h-[24rem] w-full">
         {/* a soft light rising from the pad */}
         <div className={`absolute bottom-0 left-1/2 h-full w-72 -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,#ffad5c,transparent_70%)] transition-opacity duration-700 ${lit ? "opacity-50" : "opacity-20"}`} />
 

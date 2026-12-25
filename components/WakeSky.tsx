@@ -30,6 +30,9 @@ void main() {
   float bend = mix(uLift, uTrail, smoothstep(0.0, 0.45, t)) * (1.0 - smoothstep(0.15, 0.85, t));
   c -= bend;
   d = uVertical > 0.5 ? vec2(c, d.y) : vec2(d.x, c);
+  vec3 col = vec3(0.0);
+  // the expensive gas and shock are only worked out where they can be seen
+  if (abs(c) < max(uWide * 1.7, R * 5.0)) {
 
   // turbulent gas, left behind and drifting away from the hole
   float flow = a - uTime * 45.0;
@@ -41,7 +44,7 @@ void main() {
   float fade = smoothstep(0.0, R, a) * smoothstep(1.0, 0.7, t);
   float gas = body * fade * (0.25 + 1.5 * clumps * clumps + 0.7 * pow(threads, 3.0));
   vec3 hot = mix(vec3(1.0, 0.62, 0.3), vec3(0.36, 0.6, 1.0), smoothstep(0.02, 0.3, t));
-  vec3 col = hot * gas * mix(1.1, 0.55, t);
+  col = hot * gas * mix(1.1, 0.55, t);
 
   // the bright spine, where the gas is densest
   col += vec3(0.85, 0.92, 1.0) * exp(-abs(c + warp * 0.35) / 2.5) * fade * (1.0 - t * 0.6) * (0.4 + clumps);
@@ -52,6 +55,8 @@ void main() {
   float spark = step(0.93, hash(id)) * smoothstep(0.3, 0.0, length(fract(cell) - 0.5));
   spark *= 0.5 + 0.5 * sin(uTime * 3.0 + hash(id + 7.0) * 6.28);
   col += vec3(0.8, 0.9, 1.0) * spark * body * fade * 1.6;
+
+  }
 
   // distant stars rushing past, stretching into streaks on boost
   float along = uVertical > 0.5 ? gl_FragCoord.y : -gl_FragCoord.x;
@@ -67,6 +72,8 @@ void main() {
   }
 
   // bow shock: gas piling up ahead of the hole
+  float r = length(d);
+  if (abs(a) < R * 6.0) {
   float ahead = -a;
   float shock = ahead - R * 2.3 + c * c / (R * 3.2);
   float arc = exp(-pow(shock / (R * 0.16), 2.0)) + 0.4 * exp(-pow(shock / (R * 0.6), 2.0));
@@ -74,12 +81,12 @@ void main() {
   col += mix(vec3(0.4, 0.65, 1.0), vec3(1.0), 0.3) * arc * (0.75 + 0.5 * fbm(vec2(c * 0.05 - uTime, ahead * 0.05)));
 
   // the hole: hot gas spiralling in, a thin photon ring, and nothing at all
-  float r = length(d);
   float ang = atan(d.y, d.x);
   float swirl = fbm(vec2(ang * 3.0 + uTime * 2.2 + R / max(r, 1.0) * 5.0, r * 0.12));
   col += vec3(1.0, 0.6, 0.25) * exp(-pow((r - R * 1.35) / (R * 0.32), 2.0)) * (0.3 + 1.4 * swirl);
   col *= smoothstep(R * 0.92, R * 1.05, r);
   col += vec3(1.0, 0.9, 0.75) * exp(-pow((r - R * 1.05) / 1.6, 2.0));
+  }
 
   col = 1.0 - exp(-col * 1.25);
   float alpha = max(max(col.r, col.g), col.b);
@@ -96,7 +103,8 @@ export default function WakeSky() {
     if (!el) return;
     let renderer: Renderer;
     try {
-      renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr: Math.min(window.devicePixelRatio, 1.5) });
+      const dpr = window.matchMedia("(pointer: coarse)").matches ? 0.6 : 0.65; // soft gas needs few pixels
+      renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr });
     } catch {
       return; // no WebGL: the stars still work without the gas
     }
@@ -152,22 +160,26 @@ export default function WakeSky() {
     let last = 0;
     let lastY = window.scrollY;
     const draw = (t: number) => {
+      frame = requestAnimationFrame(draw);
+      if (last && t - last < 30) return; // 30 frames a second
       const dt = last ? Math.min(t - last, 50) / 1000 : 0;
       last = t;
       const u = program.uniforms;
-      const push = Math.max(held ? 1 : 0, Math.min(1, Math.abs(window.scrollY - lastY) / 40));
+      const push = Math.max(held ? 1 : 0, Math.min(1, Math.abs(window.scrollY - lastY) / 80));
       lastY = window.scrollY;
-      u.uBoost.value += (push - u.uBoost.value) * 0.07;
-      u.uLift.value += (aim * renderer.dpr - u.uLift.value) * 0.08;
-      u.uTrail.value += (u.uLift.value - u.uTrail.value) * 0.025;
+      u.uBoost.value += (push - u.uBoost.value) * 0.14;
+      u.uLift.value += (aim * renderer.dpr - u.uLift.value) * 0.16;
+      u.uTrail.value += (u.uLift.value - u.uTrail.value) * 0.05;
       u.uTime.value += dt * (1 + 4 * u.uBoost.value);
       renderer.render({ scene: mesh });
-      frame = requestAnimationFrame(draw);
     };
     // only animate while it is on screen
-    const view = new IntersectionObserver(([e]) => {
+    const view = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
       cancelAnimationFrame(frame);
       last = 0;
+      // while the wake is on screen the background slows down, so both fit in the budget
+      document.documentElement.dataset.wake = e.isIntersecting ? "on" : "";
       if (e.isIntersecting && !still) frame = requestAnimationFrame(draw);
     });
     view.observe(el);
@@ -176,6 +188,7 @@ export default function WakeSky() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       view.disconnect();
+      delete document.documentElement.dataset.wake;
       area.removeEventListener("pointermove", move);
       area.removeEventListener("pointerleave", leave);
       area.removeEventListener("pointerdown", press);
