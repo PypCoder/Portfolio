@@ -68,7 +68,7 @@ float gas(float r, float a) {
   vec3 p = vec3(cos(a) * 1.7, sin(a) * 1.7, r * 1.7);
   p.xy += 0.35 * vec2(noise3(p * 1.7), noise3(p * 1.7 + 7.0));
   float sum = 0.0, amp = 0.55;
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < OCTAVES; i++) {
     sum += amp * noise3(p);
     p = p * vec3(2.1, 2.1, 1.9) + 3.1;
     amp *= 0.5;
@@ -213,7 +213,7 @@ export function createSky(renderer: Renderer, phone: boolean) {
   const geometry = new Triangle(gl);
   const program = new Program(gl, {
     vertex,
-    fragment: (phone ? "#define STEPS 170\n#define STEP 0.08\n" : "#define STEPS 320\n#define STEP 0.055\n") + fragment,
+    fragment: (phone ? "#define OCTAVES 4\n#define STEPS 170\n#define STEP 0.08\n" : "#define OCTAVES 5\n#define STEPS 320\n#define STEP 0.055\n") + fragment,
     uniforms: {
       uRes: { value: [1, 1] }, uLook: { value: [0, 0.14] }, uTime: { value: 0 }, uRaw: { value: 0 }, uZoom: { value: 1 },
       uFall: { value: 0 }, uInside: { value: 0 }, uDepth: { value: 0 }, uRush: { value: 0 },

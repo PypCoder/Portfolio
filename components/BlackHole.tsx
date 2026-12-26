@@ -24,9 +24,13 @@ export default function BlackHole({ fall, depth, inside }: Props) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    // phones get fewer pixels and coarser light rays. Sharpness drops by itself if frames come slowly.
+    // A phone has tiny, dense pixels, so it needs a sharp picture of the hole and pays for it with 30 frames a second.
+    // The ride inside is soft streaks and can be drawn much coarser.
     const phone = window.matchMedia("(pointer: coarse)").matches;
-    let scale = Math.min(window.devicePixelRatio, 1.5) * (phone ? 0.5 : 0.75);
+    const dpr = window.devicePixelRatio;
+    const floor = phone ? Math.min(dpr, 1) : 0.6; // never coarser than this, however slow
+    let sharp = phone ? Math.min(dpr, 2) * 0.65 : Math.min(dpr, 1.5) * 0.75;
+    let scale = insideRef.current ? Math.min(dpr, 1.5) * 0.5 : sharp;
     let renderer: Renderer;
     try {
       renderer = new Renderer({ dpr: scale, powerPreference: "high-performance" });
@@ -81,7 +85,8 @@ export default function BlackHole({ fall, depth, inside }: Props) {
     let last = performance.now();
     let lastY = window.scrollY;
     let rush = 0;
-    let slow = 0;
+    let pace = 16; // running average of the time between frames
+    let settled = 0;
     let drawn = 0;
     // while the loading screen is up the camera waits far out, then closes in
     let zoom = !still && document.documentElement.dataset.loading ? 2.2 : 1;
@@ -92,15 +97,20 @@ export default function BlackHole({ fall, depth, inside }: Props) {
       // one frame is enough while the loading screen covers it
       if (document.documentElement.dataset.loading === "1" && document.documentElement.dataset.sky) return;
       if (document.documentElement.dataset.loading !== "1") zoom += (1 - zoom) * (1 - Math.exp(-Math.min(dt, 50) / 700));
-      // drop resolution if the device cannot keep up
-      slow = dt > 30 && dt < 500 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 20 && scale > 0.4) {
-        scale *= 0.75;
-        slow = 0;
+      // step the resolution down, gently, if the device cannot keep up
+      pace += (Math.min(dt, 100) - pace) * 0.05;
+      if (!insideRef.current && ++settled > 60 && pace > 26 && sharp > floor) {
+        sharp = Math.max(floor, sharp * 0.85);
+        settled = 0;
+      }
+      const wanted = insideRef.current ? Math.min(dpr, 1.5) * 0.5 : sharp;
+      if (wanted !== scale) {
+        scale = wanted;
         resize();
       }
       // inside, the ride is only a backdrop: 30 frames a second is plenty and frees the device for scrolling
-      if (insideRef.current && t - drawn < (document.documentElement.dataset.wake ? 80 : 30)) return;
+      const gap = insideRef.current ? (document.documentElement.dataset.wake ? 80 : 30) : phone ? 30 : 0;
+      if (t - drawn < gap) return;
       drawn = t;
       const speed = Math.min(1, Math.abs(window.scrollY - lastY) / 60);
       lastY = window.scrollY;
