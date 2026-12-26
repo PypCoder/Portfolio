@@ -55,9 +55,12 @@ export default function Journey({ children }: { children: React.ReactNode }) {
   return (
     <>
       <BlackHole fall={fall} depth={depth} inside={crossed} />
-      {crossed ? <Nav /> : <Fall fall={fall} onCross={cross} />}
-      <main>{children}</main>
-      {crossed && <Hud depth={depth} />}
+      {/* faded out while the loading screen reveals the black hole */}
+      <div className="page">
+        {crossed ? <Nav /> : <Fall fall={fall} onCross={cross} />}
+        <main>{children}</main>
+        {crossed && <Hud depth={depth} />}
+      </div>
     </>
   );
 }
